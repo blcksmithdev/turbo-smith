@@ -1,0 +1,28 @@
+{
+	"name": "@repo/backend",
+	"version": "0.0.0",
+	"type": "module",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"dev": "convex dev",
+		"deploy": "convex deploy",
+		"lint": "biome lint .",
+		"check-types": "tsc --noEmit -p convex"
+	},
+	"exports": {
+		"./convex/_generated/*": {
+			"types": "./convex/_generated/*.d.ts",
+			"default": "./convex/_generated/*.js"
+		}
+	},
+	"dependencies": {
+		"convex": "catalog:"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:",
+		"@repo/biome": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}

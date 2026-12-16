@@ -36,3 +36,10 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Convex local deployment state
+.convex
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

@@ -1,20 +1,25 @@
 {
-  "name": "turbo-smith",
-  "private": true,
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
-  },
-  "devDependencies": {
-    "prettier": "3.9.6",
-    "turbo": "^2.11.14",
-    "typescript": "7.0.2"
-  },
-  "packageManager": "pnpm@11.25.0",
-  "engines": {
-    "node": ">=24"
-  }
+	"name": "turbo-smith",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"build": "turbo run build",
+		"dev": "turbo run dev",
+		"lint": "turbo run lint",
+		"check-types": "turbo run check-types",
+		"format": "biome format --write .",
+		"format:check": "biome format .",
+		"check": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:",
+		"@repo/biome": "workspace:*",
+		"turbo": "^2.11.15",
+		"typescript": "catalog:"
+	},
+	"packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
+	"engines": {
+		"node": ">=22"
+	}
 }

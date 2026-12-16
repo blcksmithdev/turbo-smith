@@ -1,159 +1,100 @@
-# Turborepo starter
+# turbo-smith
 
-This Turborepo starter is maintained by the Turborepo core team.
+A Turborepo starter with three Next.js apps, a Convex backend, shadcn/ui on Base UI, and Biome.
 
-## Using this example
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fblcksmithdev%2Fturbo-smith&root-directory=apps%2Fwebapp&project-name=turbo-smith&repository-name=turbo-smith&env=CONVEX_DEPLOY_KEY&envDescription=Production%20deploy%20key%20from%20your%20Convex%20project%20settings&envLink=https%3A%2F%2Fdocs.convex.dev%2Fproduction%2Fhosting%2Fvercel&demo-title=turbo-smith&demo-description=A%20Turborepo%20starter%20with%20Next.js%2C%20Convex%2C%20shadcn%2Fui%20on%20Base%20UI%2C%20and%20Biome.)
 
-Run the following command:
+## What's inside
 
-```sh
-npx create-turbo@latest
+| Path                         | Package                   | What it is                                                              |
+| ---------------------------- | ------------------------- | ----------------------------------------------------------------------- |
+| `apps/website`               | `website`                 | Next.js marketing site (port 3000)                                      |
+| `apps/webapp`                | `webapp`                  | Next.js app (port 3001) with a live task list backed by Convex          |
+| `apps/docs`                  | `docs`                    | Next.js docs site (port 3002)                                           |
+| `packages/backend`           | `@repo/backend`           | Convex schema and functions, plus Convex's AI files for coding agents   |
+| `packages/ui`                | `@repo/ui`                | shadcn/ui components built on Base UI, Tailwind CSS v4 styles           |
+| `packages/biome`             | `@repo/biome`             | Shared Biome lint and format configs (`base`, `next`, `react-internal`) |
+| `packages/typescript-config` | `@repo/typescript-config` | Shared `tsconfig` bases                                                 |
+
+Shared dependency versions (Next.js, React, Convex, TypeScript, Tailwind, Biome) live once in the
+`catalog:` block of `pnpm-workspace.yaml`.
+
+## Getting started
+
+You need Node.js 22 or newer and pnpm (`corepack enable` picks up the pinned version).
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-## What's inside?
+`pnpm dev` starts all three apps and `convex dev`. The first run asks you to sign in to Convex and
+create a project, then writes the deployment URL to `packages/backend/.env.local`. `apps/webapp`
+reads that file, so it needs no env file of its own. If the webapp started before Convex
+finished setting up, restart `pnpm dev` once.
 
-This Turborepo includes the following packages/apps:
+| Command            | What it does                              |
+| ------------------ | ----------------------------------------- |
+| `pnpm dev`         | Run all three apps and the Convex backend |
+| `pnpm build`       | Build every app                           |
+| `pnpm lint`        | Lint every workspace with Biome           |
+| `pnpm format`      | Format the repository with Biome          |
+| `pnpm check`       | Lint and format check in one pass         |
+| `pnpm check-types` | Type-check every workspace                |
 
-### Apps and Packages
+## Adding UI components
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+Run the shadcn CLI from an app. Components are written to `packages/ui`:
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+cd apps/webapp
+pnpm dlx shadcn@latest add dialog
 ```
 
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
+```tsx
+import { Button } from "@repo/ui/components/button";
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## Linting and formatting
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+Each workspace has a small `biome.json` that extends a config from `@repo/biome`:
 
-```sh
-turbo build --filter=docs
+```json
+{
+	"root": false,
+	"extends": ["@repo/biome/next"]
+}
 ```
 
-Without global `turbo`:
+## Deploying to Vercel
 
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+Create one Vercel project per app.
+
+**`apps/webapp`**
+
+1. Set the project's Root Directory to `apps/webapp`.
+2. In the Convex dashboard, create a production deploy key and add it to the Vercel project as
+   `CONVEX_DEPLOY_KEY` (Production). Add a preview deploy key for the Preview environment if you
+   want a fresh backend per branch.
+3. Deploy. `apps/webapp/vercel.json` runs `scripts/vercel-build.mjs`, which deploys the Convex
+   functions and then builds the app with `NEXT_PUBLIC_CONVEX_URL` set.
+
+Without `CONVEX_DEPLOY_KEY` the build still succeeds and the page shows a setup notice.
+
+**`apps/website` and `apps/docs`**
+
+Set the Root Directory to `apps/website` or `apps/docs`. Neither needs environment variables.
+
+## Coding agents
+
+`packages/backend` includes Convex's AI files (`AGENTS.md`, `CLAUDE.md`, agent skills, and
+`convex/_generated/ai/guidelines.md`). Refresh them with:
+
+```bash
+cd packages/backend
+npx convex ai-files update
 ```
 
-### Develop
+## License
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+MIT

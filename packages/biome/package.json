@@ -1,0 +1,14 @@
+{
+	"name": "@repo/biome",
+	"version": "0.0.0",
+	"private": true,
+	"license": "MIT",
+	"exports": {
+		"./base": "./base.json",
+		"./next": "./next.json",
+		"./react-internal": "./react-internal.json"
+	},
+	"peerDependencies": {
+		"@biomejs/biome": ">=2"
+	}
+}

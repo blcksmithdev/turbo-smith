@@ -1,0 +1,7 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"extends": ["./base.json"],
+	"linter": {
+		"domains": { "react": "recommended" }
+	}
+}

@@ -1,102 +1,52 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
+import { Button } from "@repo/ui/components/button";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
+const commands = [
+	{ command: "pnpm dev", detail: "Run all three apps and the Convex backend." },
+	{ command: "pnpm build", detail: "Build every app, with Turborepo caching." },
+	{ command: "pnpm lint", detail: "Lint every workspace with Biome." },
+	{ command: "pnpm format", detail: "Format the whole repository with Biome." },
+	{ command: "pnpm check-types", detail: "Type-check every workspace." },
+];
 
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
+export default function Page() {
+	return (
+		<main className="mx-auto flex min-h-svh w-full max-w-3xl flex-col gap-12 px-6 py-16 md:py-24">
+			<header className="flex flex-col gap-4">
+				<p className="font-mono text-xs text-muted-foreground">apps/docs</p>
+				<h1 className="font-heading text-4xl font-semibold tracking-tight text-balance md:text-5xl">
+					turbo-smith docs
+				</h1>
+				<p className="max-w-xl text-base text-muted-foreground text-pretty">
+					A Next.js app that shares <code className="font-mono text-foreground">@repo/ui</code> with{" "}
+					<code className="font-mono text-foreground">apps/webapp</code>. Edit{" "}
+					<code className="font-mono text-foreground">apps/docs/app/page.tsx</code> to get started.
+				</p>
+				<div>
+					<Button
+						size="lg"
+						nativeButton={false}
+						render={<a href="https://github.com/blcksmithdev/turbo-smith#readme" />}
+					>
+						Read the README
+					</Button>
+				</div>
+			</header>
 
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
+			<section className="flex flex-col gap-4">
+				<h2 className="text-sm font-medium">Commands</h2>
+				<dl className="flex flex-col divide-y">
+					{commands.map((item) => (
+						<div key={item.command} className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6">
+							<dt className="w-44 shrink-0 font-mono text-sm">{item.command}</dt>
+							<dd className="text-sm text-muted-foreground">{item.detail}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/docs/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-        <Button appName="docs" className={styles.secondary}>
-          Open alert
-        </Button>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
-      </footer>
-    </div>
-  );
+			<footer className="mt-auto font-mono text-xs text-muted-foreground">
+				Press <kbd>d</kbd> to toggle dark mode
+			</footer>
+		</main>
+	);
 }

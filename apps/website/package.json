@@ -1,0 +1,31 @@
+{
+	"name": "website",
+	"version": "0.1.0",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --port 3000",
+		"build": "next build",
+		"start": "next start --port 3000",
+		"lint": "biome lint .",
+		"check-types": "next typegen && tsc --noEmit"
+	},
+	"dependencies": {
+		"@repo/ui": "workspace:*",
+		"lucide-react": "^1.92.0",
+		"next": "catalog:",
+		"next-themes": "^0.4.6",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:",
+		"@repo/biome": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@tailwindcss/postcss": "catalog:",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:"
+	}
+}

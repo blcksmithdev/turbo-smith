@@ -2,7 +2,9 @@
 
 A Turborepo starter with three Next.js apps, a Convex backend, shadcn/ui on Base UI, and Biome.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fblcksmithdev%2Fturbo-smith&root-directory=apps%2Fwebapp&project-name=turbo-smith&repository-name=turbo-smith&env=CONVEX_DEPLOY_KEY&envDescription=Production%20deploy%20key%20from%20your%20Convex%20project%20settings&envLink=https%3A%2F%2Fdocs.convex.dev%2Fproduction%2Fhosting%2Fvercel&demo-title=turbo-smith&demo-description=A%20Turborepo%20starter%20with%20Next.js%2C%20Convex%2C%20shadcn%2Fui%20on%20Base%20UI%2C%20and%20Biome.)
+**Demo:** https://turbo-smith.vercel.app
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fblcksmithdev%2Fturbo-smith&root-directory=apps%2Fwebapp&project-name=turbo-smith&repository-name=turbo-smith&env=CONVEX_DEPLOY_KEY&envDescription=Production%20deploy%20key%20from%20your%20Convex%20project%20settings&envLink=https%3A%2F%2Fdocs.convex.dev%2Fproduction%2Fhosting%2Fvercel&demo-title=turbo-smith&demo-url=https%3A%2F%2Fturbo-smith.vercel.app&demo-description=A%20Turborepo%20starter%20with%20Next.js%2C%20Convex%2C%20shadcn%2Fui%20on%20Base%20UI%2C%20and%20Biome.)
 
 ## What's inside
 

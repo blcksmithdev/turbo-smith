@@ -28,7 +28,7 @@ export default function Page() {
 					Start with the whole stack, not a blank repo.
 				</h1>
 				<p className="max-w-xl text-base text-muted-foreground text-pretty">
-					turbo-smith is a Turborepo starter with Next.js, Convex, shadcn/ui on Base UI, and Biome.
+					turbosmith is a Turborepo starter with Next.js, Convex, shadcn/ui on Base UI, and Biome.
 					Edit <code className="font-mono text-foreground">apps/website/app/page.tsx</code> to get
 					started.
 				</p>

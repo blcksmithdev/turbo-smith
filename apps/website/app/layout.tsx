@@ -10,7 +10,7 @@ const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-	title: "turbo-smith",
+	title: "turbosmith",
 	description: "A Turborepo starter with Next.js, Convex, shadcn/ui on Base UI, and Biome.",
 };
 

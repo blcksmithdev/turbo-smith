@@ -14,7 +14,7 @@ export default function Page() {
 			<header className="flex flex-col gap-4">
 				<p className="font-mono text-xs text-muted-foreground">apps/webapp</p>
 				<h1 className="font-heading text-4xl font-semibold tracking-tight text-balance md:text-5xl">
-					turbo-smith
+					turbosmith
 				</h1>
 				<p className="max-w-xl text-base text-muted-foreground text-pretty">
 					A Turborepo starter with Next.js, Convex, shadcn/ui on Base UI, and Biome. Edit{" "}

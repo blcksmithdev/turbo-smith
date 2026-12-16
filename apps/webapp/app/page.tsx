@@ -25,7 +25,7 @@ export default function Page() {
 					<Button
 						size="lg"
 						nativeButton={false}
-						render={<a href="https://github.com/blcksmithdev/turbo-smith" />}
+						render={<a href="https://github.com/blcksmithdev/turbosmith" />}
 					>
 						View source
 					</Button>

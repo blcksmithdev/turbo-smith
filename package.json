@@ -15,6 +15,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",
 		"@repo/biome": "workspace:*",
+		"next": "catalog:",
 		"turbo": "^2.11.15",
 		"typescript": "catalog:"
 	},

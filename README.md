@@ -105,6 +105,10 @@ Without `CONVEX_DEPLOY_KEY` the build still succeeds and the page shows a setup 
 
 Set the Root Directory to `apps/website` or `apps/docs`. Neither needs environment variables.
 
+If a project is imported with the Root Directory left at the repo root, the root `vercel.json`
+builds and serves `apps/website`, so a default import still works. That is why the root
+`package.json` lists `next`: Vercel looks for it there to detect Next.js.
+
 ## Coding agents
 
 `packages/backend` includes Convex's AI files (`AGENTS.md`, `CLAUDE.md`, agent skills, and

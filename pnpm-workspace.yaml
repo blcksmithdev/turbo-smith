@@ -42,3 +42,8 @@ minimumReleaseAgeExclude:
   - next@16.5.2
   - turbo@2.11.15
   - tw-animate-css@1.5.0
+  - "@ai-sdk/gateway@4.0.169"
+  - "@ai-sdk/provider-utils@5.0.93"
+  - "@ai-sdk/provider@4.0.41"
+  - "@convex-dev/agent@0.7.13"
+  - ai@7.1.7

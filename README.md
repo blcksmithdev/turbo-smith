@@ -10,15 +10,15 @@ A Turborepo starter with three Next.js apps, a Convex backend, shadcn/ui on Base
 
 ## What's inside
 
-| Path                         | Package                   | What it is                                                              |
-| ---------------------------- | ------------------------- | ----------------------------------------------------------------------- |
-| `apps/website`               | `website`                 | Next.js marketing site (port 3000)                                      |
-| `apps/webapp`                | `webapp`                  | Next.js app (port 3001) with a live task list backed by Convex          |
-| `apps/docs`                  | `docs`                    | Next.js docs site (port 3002)                                           |
-| `packages/backend`           | `@repo/backend`           | Convex schema and functions, plus Convex's AI files for coding agents   |
-| `packages/ui`                | `@repo/ui`                | shadcn/ui components built on Base UI, Tailwind CSS v4 styles           |
-| `packages/biome`             | `@repo/biome`             | Shared Biome lint and format configs (`base`, `next`, `react-internal`) |
-| `packages/typescript-config` | `@repo/typescript-config` | Shared `tsconfig` bases                                                 |
+| Path                         | Package                   | What it is                                                                                       |
+| ---------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `apps/website`               | `website`                 | Next.js marketing site (port 3000)                                                               |
+| `apps/webapp`                | `webapp`                  | Next.js app (port 3001) with a live task list backed by Convex                                   |
+| `apps/docs`                  | `docs`                    | Next.js docs site (port 3002)                                                                    |
+| `packages/backend`           | `@repo/backend`           | Convex schema and functions, the Convex Agent component, and Convex's AI files for coding agents |
+| `packages/ui`                | `@repo/ui`                | shadcn/ui components built on Base UI, Tailwind CSS v4 styles                                    |
+| `packages/biome`             | `@repo/biome`             | Shared Biome lint and format configs (`base`, `next`, `react-internal`)                          |
+| `packages/typescript-config` | `@repo/typescript-config` | Shared `tsconfig` bases                                                                          |
 
 Shared dependency versions (Next.js, React, Convex, TypeScript, Tailwind, Biome) live once in the
 `catalog:` block of `pnpm-workspace.yaml`.
@@ -45,6 +45,22 @@ finished setting up, restart `pnpm dev` once.
 | `pnpm format`      | Format the repository with Biome          |
 | `pnpm check`       | Lint and format check in one pass         |
 | `pnpm check-types` | Type-check every workspace                |
+
+## AI agents
+
+`packages/backend` includes the [Convex Agent component](https://docs.convex.dev/agents), which
+stores threads and messages for you. `convex/agent.ts` defines an example agent and an internal
+`chat` action. Try it from the Convex dashboard or with:
+
+```bash
+cd packages/backend
+npx convex run agent:chat '{"prompt":"Suggest three tasks for today"}'
+```
+
+The example calls models through the Convex AI Gateway, which needs no API key but is available
+only on paid Convex plans. On the Free plan, swap in any AI SDK provider and store its key with
+`npx convex env set`. `chat` is internal because every call costs model usage: put your own auth
+and rate limiting in front of it before calling it from an app.
 
 ## Adding UI components
 

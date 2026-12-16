@@ -17,7 +17,13 @@
 		}
 	},
 	"dependencies": {
-		"convex": "catalog:"
+		"@ai-sdk/provider": "^4.0.40",
+		"@ai-sdk/provider-utils": "^5.0.92",
+		"@convex-dev/agent": "^0.7.13",
+		"@convex-dev/ai-sdk-provider": "^0.3.1",
+		"ai": "^7.1.7",
+		"convex": "catalog:",
+		"convex-helpers": "^0.1.140"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",

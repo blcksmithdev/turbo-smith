@@ -17,6 +17,7 @@ function localConvexUrl(): string | undefined {
 const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL ?? localConvexUrl();
 
 const nextConfig: NextConfig = {
+	cacheComponents: true,
 	transpilePackages: ["@repo/ui"],
 	env: convexUrl ? { NEXT_PUBLIC_CONVEX_URL: convexUrl } : {},
 };
